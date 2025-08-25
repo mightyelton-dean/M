@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question For You 💕</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <!-- Initial Landing Section -->
+    <section class="landing-section active" id="landing">
+        <div class="container">
+            <h1 class="main-title">Hi Beautiful! 💕</h1>
+            <p class="subtitle">I have something special to ask you...</p>
+            <button class="start-btn" onclick="startJourney()">
+                <span>Click to Continue</span>
+                <div class="heart-animation">💖</div>
+            </button>
+        </div>
+        <div class="floating-hearts">
+            <div class="heart">💕</div>
+            <div class="heart">💖</div>
+            <div class="heart">💝</div>
+            <div class="heart">💗</div>
+            <div class="heart">💓</div>
+        </div>
+    </section>
+
+    <!-- Journey Section -->
+    <section class="journey-section" id="journey">
+        <div class="container">
+            <h2 class="section-title">Our Journey Together</h2>
+            <div class="memories">
+                <div class="memory-card">
+                    <div class="memory-icon">🌟</div>
+                    <h3>When We First Met</h3>
+                    <p>That moment when I knew you were special...</p>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-icon">😊</div>
+                    <h3>Your Beautiful Smile</h3>
+                    <p>It lights up my entire world every single day</p>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-icon">💫</div>
+                    <h3>All Our Moments</h3>
+                    <p>Each laugh, each conversation, each shared moment</p>
+                </div>
+            </div>
+            <button class="next-btn" onclick="showFeelings()">Continue Our Story</button>
+        </div>
+    </section>
+
+    <!-- Feelings Section -->
+    <section class="feelings-section" id="feelings">
+        <div class="container">
+            <h2 class="section-title">How You Make Me Feel</h2>
+            <div class="feelings-grid">
+                <div class="feeling-item">
+                    <div class="feeling-emoji">🌈</div>
+                    <p>You bring color to my world</p>
+                </div>
+                <div class="feeling-item">
+                    <div class="feeling-emoji">☀️</div>
+                    <p>You brighten my darkest days</p>
+                </div>
+                <div class="feeling-item">
+                    <div class="feeling-emoji">🦋</div>
+                    <p>You give me butterflies</p>
+                </div>
+                <div class="feeling-item">
+                    <div class="feeling-emoji">🌙</div>
+                    <p>You're in my dreams every night</p>
+                </div>
+            </div>
+            <div class="love-message">
+                <p class="big-text">And that's why...</p>
+            </div>
+            <button class="next-btn" onclick="showQuestion()">I Want to Ask You Something</button>
+        </div>
+    </section>
+
+    <!-- The Big Question Section -->
+    <section class="question-section" id="question">
+        <div class="container">
+            <div class="question-content">
+                <h2 class="big-question">Will You Be My Girlfriend? 💕</h2>
+                <div class="question-description">
+                    <p>I can't imagine my life without you in it. You make everything better, brighter, and more beautiful. I want to share all of life's adventures with you.</p>
+                </div>
+                <div class="answer-buttons">
+                    <button class="yes-btn" onclick="showYesResponse()">
+                        YES! 💖
+                    </button>
+                    <button class="no-btn" onclick="showNoResponse()">
+                        Not Yet...
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="rose-petals">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+        </div>
+    </section>
+
+    <!-- Yes Response Section -->
+    <section class="response-section yes-response" id="yesResponse">
+        <div class="container">
+            <h2 class="celebration-title">YES! 🎉💕</h2>
+            <div class="celebration-content">
+                <p class="celebration-text">You just made me the happiest person in the world! 🌟</p>
+                <div class="celebration-emojis">
+                    <span>🎊</span>
+                    <span>💕</span>
+                    <span>🥳</span>
+                    <span>💖</span>
+                    <span>🎉</span>
+                </div>
+                <p class="promise-text">I promise to always make you smile, support your dreams, and love you with all my heart! 💝</p>
+                <button class="restart-btn" onclick="restartJourney()">Relive This Moment</button>
+            </div>
+        </div>
+        <div class="confetti">
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+        </div>
+    </section>
+
+    <!-- No Response Section -->
+    <section class="response-section no-response" id="noResponse">
+        <div class="container">
+            <h2 class="understanding-title">I Understand 💙</h2>
+            <div class="understanding-content">
+                <p class="understanding-text">Thank you for being honest with me. I respect your feelings and I'm grateful for your friendship. 🤗</p>
+                <p class="hope-text">Maybe someday in the future, but for now, I'm just happy to have you in my life! 😊</p>
+                <button class="restart-btn" onclick="restartJourney()">Start Over</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
