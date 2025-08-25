@@ -100,6 +100,9 @@ function showQuestion() {
 function showYesResponse() {
     playCelebrationSound();
     
+    // Send YES response to WhatsApp
+    sendToWhatsApp('YES! 🥳💕 She said YES! I am now her girlfriend! 🎉');
+    
     // Create celebration effect
     createFireworks();
     
@@ -126,6 +129,9 @@ function showYesResponse() {
 // Function to handle NO response
 function showNoResponse() {
     playUnderstandingSound();
+    
+    // Send NO response to WhatsApp
+    sendToWhatsApp('She said "Not Yet..." 💙 But I understand and respect her feelings. Maybe in the future! 😊');
     
     // Hide question section
     const questionSection = document.getElementById('question');
@@ -574,6 +580,64 @@ particleStyle.textContent = `
     }
 `;
 document.head.appendChild(particleStyle);
+
+// WhatsApp Integration Function
+function sendToWhatsApp(message) {
+    // Your WhatsApp phone number (Nigeria +234)
+    const yourPhoneNumber = '2347031476914'; // Your actual number
+    
+    // Create the WhatsApp message URL
+    const whatsappURL = `https://wa.me/${yourPhoneNumber}?text=${encodeURIComponent(message)}`;
+    
+    // Small delay to let the user see their choice first
+    setTimeout(() => {
+        // Try to open WhatsApp
+        try {
+            window.open(whatsappURL, '_blank');
+        } catch (error) {
+            // Fallback: copy message to clipboard if WhatsApp fails
+            copyToClipboard(message);
+            showNotification('Response copied to clipboard! Please paste it in WhatsApp.');
+        }
+    }, 2000); // 2 second delay
+}
+
+// Fallback function to copy to clipboard
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        console.log('Message copied to clipboard');
+    }).catch(() => {
+        // Even older fallback
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+    });
+}
+
+// Show notification to user
+function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.textContent = message;
+    notification.style.position = 'fixed';
+    notification.style.top = '20px';
+    notification.style.right = '20px';
+    notification.style.background = 'rgba(0, 0, 0, 0.8)';
+    notification.style.color = 'white';
+    notification.style.padding = '1rem';
+    notification.style.borderRadius = '10px';
+    notification.style.zIndex = '10000';
+    notification.style.fontSize = '14px';
+    notification.style.maxWidth = '300px';
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.remove();
+    }, 5000);
+}
 
 // Add resize listener for responsive updates
 window.addEventListener('resize', function() {
